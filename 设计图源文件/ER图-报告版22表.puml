@@ -1,0 +1,244 @@
+@startuml
+title ADC 牙科连锁店 数据模型 ER 图（22 张表 · 终稿版）
+' 网格线实现：实体体内用 creole 表格语法 |字段|类型|约束|，自动带横竖分隔线
+' 主键字段加粗；UNIQUE 组合约束单独一行
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam linetype ortho
+hide circle
+
+' ================= 权限模块 =================
+entity "菜单表\nt_menu" as t_menu {
+  | **menu_id** | varchar(10) | PK |
+  | menu_name | varchar(50) | NN |
+  | menu_type | char(1) | NN '0目录/1菜单/2按钮' |
+  | perm_code | varchar(50) | NN, UQ |
+  | parent_id | varchar(10) | FK |
+}
+
+entity "角色表\nt_role" as t_role {
+  | **role_id** | varchar(10) | PK |
+  | role_name | varchar(50) | NN |
+  | status | char(1) | NN |
+}
+
+entity "角色菜单表\nt_role_menu" as t_role_menu {
+  | **role_id** | varchar(10) | PK, FK |
+  | **menu_id** | varchar(10) | PK, FK |
+  | enabled | char(1) | NN |
+}
+
+entity "员工角色表\nt_employee_role" as t_employee_role {
+  | **employee_id** | varchar(20) | PK, FK |
+  | **role_id** | varchar(10) | PK, FK |
+}
+
+' ================= 主数据 =================
+entity "员工表\nt_employee" as t_employee {
+  | **employee_id** | varchar(20) | PK |
+  | name | varchar(50) | NN |
+  | position | varchar(20) | NN '牙医/前台/财务/CEO/管理员' |
+  | birth_date | date | |
+  | home_address | varchar(200) | |
+  | phone | varchar(20) | NN |
+  | email | varchar(100) | |
+}
+
+entity "资质表\nt_qualification" as t_qualification {
+  | **qual_id** | varchar(10) | PK |
+  | qual_name | varchar(50) | NN |
+  | issue_info | varchar(200) | |
+}
+
+entity "牙医资质表\nt_dentist_qualification" as t_dq {
+  | **employee_id** | varchar(20) | PK, FK |
+  | **qual_id** | varchar(10) | PK, FK |
+  | record_date | date | NN |
+}
+
+entity "诊所表\nt_clinic" as t_clinic {
+  | **clinic_id** | varchar(10) | PK, UQ |
+  | post_address | varchar(200) | NN |
+  | manager_name | varchar(50) | NN |
+  | phone | varchar(20) | NN |
+  | email | varchar(100) | |
+  | office_area | decimal(8,2) | NN |
+  | status | char(1) | NN '1启用/0停用' |
+}
+
+entity "患者表\nt_patient" as t_patient {
+  | **patient_id** | varchar(20) | PK, UQ |
+  | name | varchar(50) | NN |
+  | birth_date | date | |
+  | bill_address | varchar(200) | |
+  | phone | varchar(20) | NN |
+  | email | varchar(100) | |
+  | emerg_contact_name | varchar(50) | |
+  | emerg_contact_phone | varchar(20) | |
+}
+
+entity "过敏症表\nt_allergy" as t_allergy {
+  | **allergy_id** | varchar(10) | PK |
+  | allergy_name | varchar(30) | NN |
+}
+
+entity "患者过敏症表\nt_patient_allergy" as t_pa {
+  | **patient_id** | varchar(20) | PK, FK |
+  | **allergy_id** | varchar(10) | PK, FK |
+  | record_time | datetime | NN |
+}
+
+' ================= 业务单据 =================
+entity "排班表\nt_schedule" as t_schedule {
+  | **schedule_id** | varchar(20) | PK |
+  | employee_id | varchar(20) | NN, FK |
+  | clinic_id | varchar(10) | NN, FK |
+  | work_date | date | NN |
+  | start_time | datetime | NN '预约须落在时段内' |
+  | end_time | datetime | NN '与start构成可预约时段' |
+}
+
+entity "预约表\nt_appointment" as t_appt {
+  | **appt_id** | varchar(20) | PK |
+  | patient_id | varchar(20) | NN, FK |
+  | employee_id | varchar(20) | NN, FK |
+  | clinic_id | varchar(10) | NN, FK |
+  | schedule_id | varchar(20) | NN, FK '排班号' |
+  | appt_time | datetime | NN '须落在排班时段内' |
+  | visited | tinyint | NN, 默认0 |
+  | no_show | tinyint | NN, 默认0 |
+  | cancel_flag | tinyint | NN, 默认0 |
+  | cancel_time | datetime | |
+  | cancel_reason | varchar(200) | |
+  | CHECK | visited/no_show/cancel_flag 互斥 | 应用层校验 |
+}
+
+entity "就诊记录表\nt_visit_record" as t_visit {
+  | **visit_id** | varchar(20) | PK |
+  | appt_id | varchar(20) | NN, FK, UQ |
+  | patient_id | varchar(20) | NN, FK |
+  | employee_id | varchar(20) | NN, FK |
+  | visit_date | date | NN |
+  | problem_note | varchar(500) | |
+}
+
+entity "治疗项目目录表\nt_treatment_catalog" as t_catalog {
+  | **treat_id** | varchar(10) | PK |
+  | treat_code | varchar(30) | NN, UQ |
+  | treat_name | varchar(100) | NN |
+  | std_unit_price | decimal(10,2) | NN |
+  | category | varchar(50) | NN |
+  | status | char(1) | NN '1启用/0停用' |
+}
+
+entity "治疗明细表\nt_treatment_detail" as t_detail {
+  | **detail_id** | varchar(20) | PK |
+  | visit_id | varchar(20) | NN, FK |
+  | treat_id | varchar(10) | NN, FK |
+  | treat_name | varchar(100) | NN '标准目录快照' |
+  | std_unit_qty | decimal(8,2) | NN |
+  | std_unit_price | decimal(10,2) | NN |
+  | is_custom | tinyint | 可空,默认0 '1=自定义暂存项' |
+}
+
+entity "结算单表\nt_invoice" as t_invoice {
+  | **invoice_id** | varchar(20) | PK, UQ |
+  | visit_id | varchar(20) | NN, FK, UQ |
+  | total_price | decimal(12,2) | NN, 公式列 |
+  | invoice_time | datetime | NN |
+}
+
+entity "结算单项目表\nt_invoice_line" as t_line {
+  | **invoice_id** | varchar(20) | PK, FK |
+  | **line_no** | int | PK |
+  | detail_id | varchar(20) | FK '来源治疗明细,可空' |
+  | treat_name | varchar(100) | NN |
+  | unit_qty | decimal(8,2) | NN |
+  | unit_price | decimal(10,2) | NN |
+  | subtotal | decimal(12,2) | NN, 公式列 |
+}
+
+entity "成本记录表\nt_cost_record" as t_cost {
+  | **cost_id** | varchar(20) | PK |
+  | employee_id | varchar(20) | FK |
+  | clinic_id | varchar(10) | NN, FK |
+  | cost_type | char(1) | NN '1用品/2运营' |
+  | period | char(6) | NN |
+  | amount | decimal(12,2) | NN |
+  | record_date | date | NN |
+  | operator_id | varchar(20) | NN, FK |
+  | UNIQUE | (employee_id, clinic_id, cost_type, period) | 应用层校验(UC14) |
+}
+
+entity "季度业绩表\nt_quarter_performance" as t_perf {
+  | **perf_id** | varchar(20) | PK |
+  | employee_id | varchar(20) | NN, FK |
+  | quarter | char(6) | NN |
+  | income | decimal(12,2) | NN |
+  | supply_cost | decimal(12,2) | NN '取自t_cost_record' |
+  | opex_cost | decimal(12,2) | NN '取自t_cost_record' |
+  | net_profit | decimal(12,2) | NN, 公式列 |
+  | bonus_fund | decimal(12,2) | NN, 公式列 |
+  | approve_status | char(1) | NN |
+  | UNIQUE | (employee_id, quarter) | |
+}
+
+entity "激励发放表\nt_incentive" as t_incentive {
+  | **incentive_id** | varchar(20) | PK |
+  | perf_id | varchar(20) | NN, FK |
+  | amount | decimal(12,2) | NN '累计≤bonus_fund' |
+  | pay_date | date | NN |
+  | status | char(1) | NN |
+  | operator_id | varchar(20) | NN, FK |
+}
+
+entity "操作日志表\nt_operation_log" as t_log {
+  | **log_id** | varchar(20) | PK |
+  | employee_id | varchar(20) | NN, FK |
+  | action | varchar(200) | NN |
+  | op_time | datetime | NN |
+}
+
+' ================= 联系 =================
+t_menu ||--o{ t_menu : parent_id 自引用
+t_role ||--o{ t_role_menu : 权限=角色×菜单(可用/禁用)
+t_menu ||--o{ t_role_menu
+t_employee ||--o{ t_employee_role : 员工须先挂角色
+t_role ||--o{ t_employee_role
+
+t_employee ||--o{ t_dq : 重复资质不登记
+t_qualification ||--o{ t_dq
+
+t_employee ||--o{ t_perf : 季度业绩
+t_perf ||--o{ t_incentive : 分期发放(累计≤bonus_fund)
+t_employee ||--o{ t_incentive : 经办人(财务)
+t_employee ||--o{ t_log : 操作人
+t_employee ||--o{ t_cost : 录入人(财务)
+t_clinic ||--o{ t_cost : 按诊所归集
+
+t_employee ||--o{ t_schedule : 接诊牙医
+t_clinic ||--o{ t_schedule : 牙医×诊所 关联实体
+
+t_patient ||--o{ t_pa : 逐条登记不合并
+t_allergy ||--o{ t_pa
+
+t_patient ||--o{ t_appt : 致电预约(分配账号)
+t_clinic ||--o{ t_appt : 就诊诊所
+t_employee ||--o{ t_appt
+
+t_appt ||--|| t_visit : 预约号 UNIQUE (1:1)
+t_visit ||--o{ t_detail : 就诊单(组合, NN)
+t_catalog ||--o{ t_detail : 引用治疗目录(UC4规则4)
+t_detail ||--o{ t_line : 行项目可逐条回溯(UC5规则2)
+t_visit ||--|| t_invoice : 就诊号 UNIQUE (1:1)
+t_invoice ||--o{ t_line : 单号+行号(复合主键)
+t_schedule ||..o{ t_appt : 预约时段须落在排班内(UC1规则4)
+
+note bottom of t_role_menu
+  权限链路：员工 →(员工角色表)→ 角色 →(角色菜单表)→ 菜单
+end note
+
+note bottom of t_line
+  所有表统一追加审计列：create_time / update_time / state（本图从略）
+end note
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+title 激励发放登记分析序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor 财务
+boundary "激励发放界面" as UI
+control "激励发放登记控制" as UC
+entity 季度业绩
+entity 激励发放
+
+财务 -> UI : 请求激励发放登记
+UI -> UC : 激励发放登记
+UC -> 季度业绩 : 读取已审批通过的季度业绩
+note right : 未经CEO审批的报表不得登记发放（业务规则2）
+财务 -> UI : 登记各牙医发放金额
+UI -> UC : 提交发放金额
+alt 金额一致（基本路径）
+    UC -> 激励发放 : 记录发放
+    note right : 牙医+季度+发放金额+经办人
+    UC -> 激励发放 : 保存发放记录并标记状态
+    UC -> UI : 显示发放结果
+    UI -> 财务 : 展示登记结果
+else 发放金额与报表激励基金不一致
+    note right : 扩展2a
+    UC -> UI : 提示核对，禁止保存
+end
+@enduml

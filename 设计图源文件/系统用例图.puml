@@ -1,0 +1,67 @@
+@startuml
+title 系统用例图 —— 牙科管理系统（ADC）
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #F2F2F2
+  BorderColor #999999
+  FontSize 20
+}
+skinparam ActorFontSize 18
+skinparam nodesep 100
+skinparam ranksep 130
+left to right direction
+
+rectangle "牙科管理系统（ADC）" {
+  usecase "处理预约" as UC1
+  usecase "患者建档" as UC2
+  usecase "登记到诊" as UC3
+  usecase "生成结算单" as UC5
+  usecase "牙医信息维护" as UC6
+  usecase "排班管理" as UC8
+  usecase "成本费用录入" as UC14
+  usecase "激励发放登记" as UC10
+  usecase "记录就诊与治疗" as UC4
+  usecase "资质管理" as UC7
+  usecase "查看业绩报表" as UC9
+  usecase "诊所主数据维护" as UC11
+  usecase "权限分配" as UC12
+  usecase "患者自助预约" as UC15
+  usecase "治疗项目目录维护" as UC13
+}
+
+actor "患者（小程序）" as PatientApp
+actor "前台客服" as Reception
+actor "财务" as Finance
+actor "牙医" as Dentist
+actor "CEO" as CEO
+actor "系统管理员" as Admin
+actor "患者\n«secondary»" as Patient
+
+Reception --> UC1
+Reception --> UC2
+Reception --> UC3
+Reception --> UC5
+Reception --> UC6
+Reception --> UC8
+PatientApp --> UC15
+Finance --> UC14
+Finance --> UC10
+Dentist --> UC4
+Dentist --> UC7
+CEO --> UC9
+CEO --> UC11
+Admin --> UC12
+
+' ---- include 关系 ----
+UC5 ..> UC13 : «include» 引用标准价
+UC4 ..> UC13 : «include» 引用标准目录
+UC15 ..l..> UC1 : «include» 复用排班校验与预约规则
+UC15 ..l..> UC8 : «include» 读取牙医排班
+UC15 ..> UC13 : «include» 引用治疗项目目录
+
+' ---- 患者相关 ----
+UC1 ..r..> Patient : 预约确认
+UC5 ..r..> Patient : 结算单/收款
+UC13 -[hidden]d- Patient
+@enduml

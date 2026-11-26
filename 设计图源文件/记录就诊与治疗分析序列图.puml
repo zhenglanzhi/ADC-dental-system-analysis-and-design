@@ -1,0 +1,36 @@
+@startuml
+title 记录就诊与治疗分析序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor 牙医
+boundary "就诊界面" as UI
+control "记录就诊与治疗控制" as UC
+entity 患者
+entity 过敏症
+entity 就诊记录
+entity 治疗明细
+
+牙医 -> UI : 请求调阅患者档案
+UI -> UC : 记录就诊与治疗
+UC -> 患者 : 检索患者档案
+UC -> 过敏症 : 读取过敏史
+opt 档案含过敏症
+    UC -> UI : 反馈过敏症警示
+    UI -> 牙医 : 提示过敏信息
+    牙医 -> UI : 确认知悉过敏信息
+    UI -> UC : 提交警示确认
+    note right : 有过敏史必须完成警示确认后方可继续（业务规则1）
+end
+UC -> 就诊记录 : 录入问题与特殊需求
+loop 登记治疗项目（含就诊中追加）
+    UC -> 治疗明细 : 登记治疗项目
+    note right : 治疗名称+标准单位数量+标准单位价格（业务规则2）
+end
+UC -> 就诊记录 : 保存就诊记录
+UC -> 治疗明细 : 保存治疗明细
+UC -> UI : 显示就诊完成
+UI -> 牙医 : 确认就诊完成
+@enduml

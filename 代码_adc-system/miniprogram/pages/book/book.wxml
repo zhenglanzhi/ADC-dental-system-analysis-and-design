@@ -1,0 +1,114 @@
+<!-- 预约挂号：两种方式（UC15 基本路径）——按医生挂号 / 按日期挂号 -->
+<view class="page">
+  <!-- 挂号方式切换 -->
+  <view class="modebar">
+    <view class="mode {{mode === 'dentist' ? 'on' : ''}}"
+          bindtap="setMode" data-mode="dentist">按医生挂号</view>
+    <view class="mode {{mode === 'date' ? 'on' : ''}}"
+          bindtap="setMode" data-mode="date">按日期挂号</view>
+  </view>
+
+  <!-- 步骤 1 诊所 -->
+  <view class="step">
+    <view class="step-title"><text class="no">1</text> 选择诊所</view>
+    <view class="chips">
+      <view class="chip {{selClinic === c.clinic_id ? 'on' : ''}}"
+            wx:for="{{clinics}}" wx:key="clinic_id" wx:for-item="c"
+            data-id="{{c.clinic_id}}" bindtap="pickClinic">ADC · {{c.post_address}}</view>
+    </view>
+  </view>
+
+  <!-- 步骤 2 拟就诊项目 -->
+  <view class="step {{selClinic ? '' : 'dim'}}">
+    <view class="step-title"><text class="no">2</text> 拟就诊项目</view>
+    <view class="chips">
+      <view class="chip {{selTreat === t.treat_id ? 'on' : ''}}"
+            wx:for="{{treatments}}" wx:key="treat_id" wx:for-item="t"
+            data-id="{{t.treat_id}}" bindtap="pickTreat">{{t.treat_name}} ¥{{t.std_unit_price}}</view>
+    </view>
+  </view>
+
+  <!-- ===== 按医生挂号：3 牙医 → 4 日期 → 5 时段 ===== -->
+  <block wx:if="{{mode === 'dentist'}}">
+    <!-- 步骤 3 牙医 -->
+    <view class="step {{selClinic ? '' : 'dim'}}">
+      <view class="step-title"><text class="no">3</text> 选择牙医</view>
+      <view class="dentists">
+        <view class="dentist card {{selDentist === d.employee_id ? 'on' : ''}}"
+              wx:for="{{dentists}}" wx:key="employee_id" wx:for-item="d"
+              data-id="{{d.employee_id}}" bindtap="pickDentist">
+          <view class="dava">{{d.name[0]}}</view>
+          <view class="dinfo">
+            <view class="dname">{{d.name}} <text class="dtitle">牙医</text></view>
+            <view class="dqual">资质：{{d.qualifications || '—'}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 步骤 4 日期 -->
+    <view class="step {{selDentist ? '' : 'dim'}}">
+      <view class="step-title"><text class="no">4</text> 选择日期</view>
+      <view class="chips">
+        <view class="chip {{selDate === dt.date ? 'on' : ''}}"
+              wx:for="{{dates}}" wx:key="date" wx:for-item="dt"
+              data-id="{{dt.date}}" bindtap="pickDate">{{dt.label}}</view>
+      </view>
+    </view>
+
+    <!-- 步骤 5 时段 -->
+    <view class="step {{selDate ? '' : 'dim'}}">
+      <view class="step-title"><text class="no">5</text> 选择时段</view>
+      <view class="chips" wx:if="{{slots.length}}">
+        <view class="chip {{selSlot === s.hm ? 'on' : ''}} {{s.available ? '' : 'off'}}"
+              wx:for="{{slots}}" wx:key="schedule_id" wx:for-item="s"
+              data-id="{{s.hm}}" data-ok="{{s.available}}" bindtap="pickSlot">
+          {{s.label}}{{s.available ? '' : '（已约）'}}
+        </view>
+      </view>
+      <view class="empty" wx:if="{{selDate && !slots.length}}">{{slotHint}}</view>
+    </view>
+  </block>
+
+  <!-- ===== 按日期挂号：3 日期 → 4 当日可约牙医 ===== -->
+  <block wx:if="{{mode === 'date'}}">
+    <!-- 步骤 3 日期 -->
+    <view class="step {{selClinic ? '' : 'dim'}}">
+      <view class="step-title"><text class="no">3</text> 选择日期</view>
+      <view class="chips">
+        <view class="chip {{selDate === dt.date ? 'on' : ''}}"
+              wx:for="{{dates}}" wx:key="date" wx:for-item="dt"
+              data-id="{{dt.date}}" bindtap="pickDate">{{dt.label}}</view>
+      </view>
+    </view>
+
+    <!-- 步骤 4 当日可约牙医 -->
+    <view class="step {{selDate ? '' : 'dim'}}">
+      <view class="step-title"><text class="no">4</text> 当日可约牙医</view>
+      <block wx:if="{{dayGroups.length}}">
+        <view class="dentist card" wx:for="{{dayGroups}}" wx:key="employee_id" wx:for-item="g">
+          <view class="ghead">
+            <view class="dava">{{g.name[0]}}</view>
+            <view class="dinfo">
+              <view class="dname">{{g.name}} <text class="dtitle">牙医</text></view>
+              <view class="dqual">资质：{{g.qualifications || '—'}}</view>
+            </view>
+          </view>
+          <view class="chips gslots">
+            <view class="chip {{g.employee_id === selDentist && s.hm === selSlot ? 'on' : ''}} {{s.available ? '' : 'off'}}"
+                  wx:for="{{g.slots}}" wx:key="schedule_id" wx:for-item="s"
+                  data-eid="{{g.employee_id}}" data-hm="{{s.hm}}"
+                  data-ok="{{s.available}}" bindtap="pickDaySlot">
+              {{s.label}}{{s.available ? '' : '（已约）'}}
+            </view>
+          </view>
+        </view>
+      </block>
+      <view class="empty" wx:if="{{selDate && !dayGroups.length}}">{{dayHint}}</view>
+    </view>
+  </block>
+
+  <!-- 提交 -->
+  <button class="submit {{selSlot ? '' : 'disable'}}" bindtap="submit">确认预约</button>
+  <view class="note">预约规则与门店前台一致：仅可约已排班时段；取消需填写原因，不计入爽约。</view>
+</view>

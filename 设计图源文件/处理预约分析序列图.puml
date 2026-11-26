@@ -1,0 +1,51 @@
+@startuml
+title 处理预约分析序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor 前台客服
+boundary "预约界面" as UI
+control "处理预约控制" as UC
+entity 患者
+entity 过敏症
+entity 牙医
+entity 诊所
+entity 排班
+entity 预约
+
+前台客服 -> UI : 请求处理预约
+UI -> UC : 处理预约
+UC -> 患者 : 按电话/姓名检索患者档案
+alt 新患者（基本路径）
+    UC -> 患者 : 登记患者个人信息
+    note right : 姓名+出生日期+账单地址+电话\n+邮箱(可选)+紧急联系人
+    loop 逐条登记过敏症
+        UC -> 过敏症 : 登记过敏症
+    end
+    note right : 过敏症须逐条记录，不得合并（业务规则1）
+else 档案已存在
+    UC -> 患者 : 直接调取已有档案
+    note right : 扩展2a：跳至第5步登记治疗需求
+end
+前台客服 -> UI : 说明拟接受的治疗
+UI -> UC : 提交治疗需求
+UC -> 牙医 : 按资质匹配可接诊牙医
+UC -> 诊所 : 校验诊所可用性
+UC -> 排班 : 校验该时段是否已排班
+note right : 未排班不进入候选列表（业务规则4）
+alt 有候选牙医（基本路径）
+    UC -> UI : 显示候选牙医（含跨诊所轮岗人选）
+    前台客服 -> UI : 选择牙医、诊所、日期时间
+    UI -> UC : 提交预约信息
+    UC -> 预约 : 创建预约
+    note right of 预约 : visited 初始化为 false（业务规则3）
+    UC -> UI : 显示预约确认
+    UI -> 前台客服 : 告知患者预约结果
+else 无匹配牙医
+    UC -> UI : 提示改期或登记候补
+    UI -> 前台客服 : 告知患者
+    note right : 扩展6a
+end
+@enduml

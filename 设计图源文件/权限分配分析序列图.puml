@@ -1,0 +1,42 @@
+@startuml
+title 权限分配分析序列图
+' 说明：与 UC12 规约、数据表（t_employee_role / t_role / t_role_menu）对齐：
+' 管理员给员工分配"角色"，权限经"员工→角色→菜单"解析，不再逐人勾选功能模块。
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor 系统管理员
+boundary "权限分配界面" as UI
+control "权限分配控制" as UC
+entity 员工
+entity 角色
+entity 菜单
+entity 操作日志
+
+系统管理员 -> UI : 请求进入权限分配界面
+UI -> UC : 权限分配
+UC -> 员工 : 读取员工列表及当前角色
+UC -> 角色 : 读取可分配角色
+UC -> UI : 显示员工列表与当前角色
+系统管理员 -> UI : 选择员工并指定角色
+note right : 角色=系统管理员/前台客服/牙医/财务/CEO
+UI -> UC : 提交角色分配
+alt 基本路径
+    UC -> 员工 : 保存员工角色关联
+    note right : 员工角色表（员工编号+角色编号），复合主键防重复
+    UC -> 角色 : 解析该角色的菜单权限
+    UC -> 菜单 : 读取菜单可用/禁用状态
+    note right : 经角色菜单表解析，员工不直接挂菜单（业务规则1）
+    UC -> UI : 显示更新后的有效权限
+    UI -> 系统管理员 : 展示分配结果
+else 角色未配置菜单权限
+    UC -> UI : 提示先配置角色权限
+    note right : 扩展5a
+else 保存失败
+    UC -> 操作日志 : 记录失败日志
+    UC -> UI : 提示重试
+    note right : 扩展4a
+end
+@enduml

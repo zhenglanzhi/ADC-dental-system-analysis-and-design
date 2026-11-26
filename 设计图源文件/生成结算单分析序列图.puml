@@ -1,0 +1,35 @@
+@startuml
+title 生成结算单分析序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor 前台客服
+boundary "结算界面" as UI
+control "生成结算单控制" as UC
+entity 就诊记录
+entity 治疗明细
+entity 结算单
+entity 结算单行项目
+
+前台客服 -> UI : 请求按就诊号开票
+UI -> UC : 生成结算单
+UC -> 就诊记录 : 读取就诊信息
+UC -> 治疗明细 : 读取全部治疗明细
+alt 未开票（基本路径）
+    UC -> 结算单 : 生成唯一单号
+    loop 每项治疗
+        UC -> 结算单行项目 : 写入行项目
+        note right : 治疗名称+单位数量+单位价格+小计
+    end
+    UC -> 结算单 : 汇总总价
+    note right of 结算单 : 总价=Σ（单位数量×单位价格）
+    UC -> UI : 显示结算单
+    UI -> 前台客服 : 出示给患者并收款
+else 该就诊已开过结算单
+    note right : 扩展1a
+    UC -> UI : 提示已有单号，禁止重复开票
+    note right : 结算单与就诊为1:1（业务规则1）
+end
+@enduml

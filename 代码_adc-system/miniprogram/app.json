@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/book/book",
+    "pages/appointments/appointments",
+    "pages/visits/visits",
+    "pages/me/me"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1d5c8a",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "ADC 牙科连锁",
+    "backgroundColor": "#f5f7fa"
+  },
+  "tabBar": {
+    "color": "#909399",
+    "selectedColor": "#1d5c8a",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页", "iconPath": "static/tab-home.png", "selectedIconPath": "static/tab-home-on.png" },
+      { "pagePath": "pages/me/me", "text": "我的", "iconPath": "static/tab-me.png", "selectedIconPath": "static/tab-me-on.png" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

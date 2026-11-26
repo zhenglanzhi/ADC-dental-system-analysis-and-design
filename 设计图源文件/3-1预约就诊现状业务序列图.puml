@@ -1,0 +1,37 @@
+@startuml
+hide footbox
+title 预约就诊的现状业务序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam sequence {
+  LifeLineBorderColor #999999
+  ParticipantBackgroundColor #EAEAEA
+  ArrowColor #333333
+  ActorBorderColor #666666
+  NoteBackgroundColor #FFF8DC
+  FontSize 13
+}
+actor "患者" as P <<business actor>>
+actor "前台客服" as R <<business worker>>
+actor "牙医" as D <<business worker>>
+
+loop 【预约就诊】
+  P -> R : 致电预约就诊()
+  R -> R : 手工登记患者信息()\n（患者/出生日期/账单地址/电话/紧急联系人）
+  R -> R : 手工逐条记录过敏症()
+  opt 【首次就诊建档】
+    R -> R : 手工建立纸质患者档案()
+  end
+  P -> R : 说明拟接受治疗()
+  R -> R : 翻查排班本，寻找有空档牙医()
+  R -> D : 电话确认可接诊()
+  D --> R : 确认有空档()
+  R -> R : 手写登记预约本\n（患者/牙医/日期时间）
+  R --> P : 口头告知预约结果()
+end
+alt 【患者到诊】
+  P -> R : 到店到诊()
+else 【来电取消】
+  P -> R : 来电取消()
+  R -> R : 在预约本上标记取消()
+end
+@enduml

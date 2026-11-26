@@ -1,0 +1,28 @@
+@startuml
+hide footbox
+title 生成结算单的改进业务序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam sequence {
+  LifeLineBorderColor #999999
+  ParticipantBackgroundColor #EAEAEA
+  ArrowColor #333333
+  ActorBorderColor #666666
+  NoteBackgroundColor #FFF8DC
+  FontSize 13
+}
+actor "患者" as P <<business actor>>
+actor "前台客服" as R <<business worker>>
+participant "牙科管理系统" as SYS
+
+loop 【结算开票】
+  R -> SYS : 请求开票()
+  SYS -> SYS : 读取就诊治疗明细()
+  SYS -> SYS : 生成结算单(唯一单号)
+  loop 【每项治疗】
+    SYS -> SYS : 写入行项目(名称/数量/单价/小计)
+  end
+  SYS -> SYS : 汇总总价()
+  SYS --> R : 返回结算单()
+  R --> P : 出示结算单并收款()
+end
+@enduml

@@ -1,0 +1,32 @@
+<!-- 我的预约（UC15 / UC3 患者视角） -->
+<view class="page">
+  <view class="card appt {{item.status !== 'pending' ? 'done' : ''}}"
+        wx:for="{{list}}" wx:key="appt_id" wx:for-item="item">
+    <view class="row1">
+      <view class="appt-id">{{item.appt_id}}</view>
+      <view class="badge b-{{item.status}}">{{item.statusText}}</view>
+    </view>
+    <view class="row2">{{item.appt_time}}</view>
+    <view class="row3">牙医：{{item.doctor_name}}　诊所：{{item.clinic_id}}</view>
+    <view class="reason" wx:if="{{item.cancel_reason}}">取消原因：{{item.cancel_reason}}</view>
+    <button class="cancel" wx:if="{{item.status === 'pending'}}"
+            data-id="{{item.appt_id}}" bindtap="askCancel">取消预约</button>
+  </view>
+
+  <view class="empty" wx:if="{{!list.length}}">
+    还没有预约。回首页点"预约挂号"，选好牙医和时段就行。
+  </view>
+
+  <!-- 取消原因弹层 -->
+  <view class="mask" wx:if="{{canceling}}" bindtap="closeMask"></view>
+  <view class="dialog" wx:if="{{canceling}}">
+    <view class="d-title">取消预约 {{cancelId}}</view>
+    <view class="d-note">取消原因必填；取消不计入爽约，但会计入取消率统计。</view>
+    <textarea class="d-input" placeholder="请填写取消原因" value="{{reason}}"
+              bindinput="onReason" maxlength="100"></textarea>
+    <view class="d-btns">
+      <button class="d-btn gray" bindtap="closeMask">再想想</button>
+      <button class="d-btn red" bindtap="doCancel">确认取消</button>
+    </view>
+  </view>
+</view>

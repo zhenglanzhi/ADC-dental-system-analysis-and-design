@@ -1,0 +1,233 @@
+@startuml
+title 分析类图（含边界类与控制类）
+' 按 PPT"分析类"三分法补充：边界类（输入输出）、控制类（每用例一个）、实体类
+' 命名规范：控制类=用例名+控制；边界类=接口名称
+
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+package "边界类（员工端）" #E8F0FE {
+  class 预约界面 <<boundary>>
+  class 建档界面 <<boundary>>
+  class 到诊登记界面 <<boundary>>
+  class 就诊界面 <<boundary>>
+  class 结算界面 <<boundary>>
+  class 资质管理界面 <<boundary>>
+  class 排班界面 <<boundary>>
+  class 报表界面 <<boundary>>
+}
+
+package "边界类（管理与患者端）" #E8F0FE {
+  class 激励发放界面 <<boundary>>
+  class 主数据维护界面 <<boundary>>
+  class 权限分配界面 <<boundary>>
+  class 牙医信息维护界面 <<boundary>>
+  class 治疗项目目录维护界面 <<boundary>>
+  class 成本费用录入界面 <<boundary>>
+  class 小程序预约界面 <<boundary>>
+}
+
+package "控制类（员工端）" #FFF8E1 {
+  class 处理预约控制 <<control>>
+  class 患者建档控制 <<control>>
+  class 登记到诊控制 <<control>>
+  class 记录就诊与治疗控制 <<control>>
+  class 生成结算单控制 <<control>>
+  class 资质管理控制 <<control>>
+  class 排班管理控制 <<control>>
+  class 查看业绩报表控制 <<control>>
+}
+
+package "控制类（管理与患者端）" #FFF8E1 {
+  class 激励发放登记控制 <<control>>
+  class 诊所主数据维护控制 <<control>>
+  class 权限分配控制 <<control>>
+  class 牙医信息维护控制 <<control>>
+  class 治疗项目目录维护控制 <<control>>
+  class 成本费用录入控制 <<control>>
+  class 患者自助预约控制 <<control>>
+}
+
+package "实体类" #E6F4EA {
+  class 牙医 <<entity>> {
+    -员工编号 : String
+    -姓名 : String
+    -出生日期 : Date
+    -家庭住址 : String
+    -电话 : String
+    -电子邮箱 : String
+  }
+  class 排班 <<entity>> {
+    -排班号 : String
+    -日期 : Date
+    -时段 : String
+  }
+  class 资质 <<entity>> {
+    -资质编号 : String
+    -资质名称 : String
+    -发证信息 : String
+  }
+  class 季度业绩 <<entity>> {
+    -业绩编号 : String
+    -季度 : String
+    -收入 : Double
+    -医疗用品成本 : Double
+    -运营费用 : Double
+    -净利润 : Double
+    -激励基金 : Double
+  }
+  class 激励发放 <<entity>> {
+    -发放编号 : String
+    -发放金额 : Double
+    -发放日期 : Date
+    -状态 : String
+    -经办人 : String
+  }
+  class 角色 <<entity>> {
+    -角色编号 : String
+    -角色名称 : String
+    -状态 : String
+  }
+  class 菜单 <<entity>> {
+    -菜单编号 : String
+    -名称 : String
+    -类型 : String
+    -权限标识 : String
+  }
+  class 患者 <<entity>> {
+    -患者账号 : String
+    -姓名 : String
+    -出生日期 : Date
+    -账单地址 : String
+    -电话 : String
+    -邮箱 : String
+    -紧急联系人姓名 : String
+    -紧急联系人电话 : String
+  }
+  class 过敏症 <<entity>> {
+    -过敏症编号 : String
+    -过敏症名称 : String
+  }
+  class 诊所 <<entity>> {
+    -诊所编号 : String
+    -邮政地址 : String
+    -主管姓名 : String
+    -电话 : String
+    -电子邮箱 : String
+    -办公面积㎡ : Double
+  }
+  class 预约 <<entity>> {
+    -预约号 : String
+    -日期时间 : DateTime
+    -visited : Boolean = false
+  }
+  class 就诊记录 <<entity>> {
+    -就诊号 : String
+    -问题与特殊需求 : String
+    -日期 : Date
+  }
+  class 治疗明细 <<entity>> {
+    -明细编号 : String
+    -治疗名称 : String
+    -标准单位数量 : Double
+    -标准单位价格 : Double
+  }
+  class 结算单 <<entity>> {
+    -单号 : String
+    -总价 : Double
+    -开票时间 : DateTime
+  }
+  class 结算单行项目 <<entity>> {
+    -行号 : String
+    -治疗名称 : String
+    -单位数量 : Double
+    -单位价格 : Double
+    -小计 : Double
+  }
+}
+
+预约界面 ..> 处理预约控制
+处理预约控制 ..> 患者
+处理预约控制 ..> 过敏症
+处理预约控制 ..> 牙医
+处理预约控制 ..> 诊所
+处理预约控制 ..> 预约
+
+建档界面 ..> 患者建档控制
+患者建档控制 ..> 患者
+患者建档控制 ..> 过敏症
+
+到诊登记界面 ..> 登记到诊控制
+登记到诊控制 ..> 预约
+
+就诊界面 ..> 记录就诊与治疗控制
+记录就诊与治疗控制 ..> 患者
+记录就诊与治疗控制 ..> 过敏症
+记录就诊与治疗控制 ..> 就诊记录
+记录就诊与治疗控制 ..> 治疗明细
+
+结算界面 ..> 生成结算单控制
+生成结算单控制 ..> 就诊记录
+生成结算单控制 ..> 治疗明细
+生成结算单控制 ..> 结算单
+生成结算单控制 ..> 结算单行项目
+
+资质管理界面 ..> 资质管理控制
+资质管理控制 ..> 牙医
+资质管理控制 ..> 资质
+
+排班界面 ..> 排班管理控制
+排班管理控制 ..> 牙医
+排班管理控制 ..> 诊所
+排班管理控制 ..> 排班
+
+报表界面 ..> 查看业绩报表控制
+查看业绩报表控制 ..> 就诊记录
+查看业绩报表控制 ..> 季度业绩
+
+激励发放界面 ..> 激励发放登记控制
+激励发放登记控制 ..> 季度业绩
+激励发放登记控制 ..> 激励发放
+
+主数据维护界面 ..> 诊所主数据维护控制
+诊所主数据维护控制 ..> 诊所
+
+权限分配界面 ..> 权限分配控制
+权限分配控制 ..> 牙医
+权限分配控制 ..> 角色
+权限分配控制 ..> 菜单
+
+牙医信息维护界面 ..> 牙医信息维护控制
+牙医信息维护控制 ..> 牙医
+
+治疗项目目录维护界面 ..> 治疗项目目录维护控制
+治疗项目目录维护控制 ..> 治疗明细
+
+成本费用录入界面 ..> 成本费用录入控制
+成本费用录入控制 ..> 季度业绩
+
+小程序预约界面 ..> 患者自助预约控制
+患者自助预约控制 ..> 患者
+患者自助预约控制 ..> 牙医
+患者自助预约控制 ..> 诊所
+患者自助预约控制 ..> 排班
+患者自助预约控制 ..> 预约
+
+患者 "m" -- "n" 过敏症 : 患有(逐条记录)
+患者 "1" -- "n" 预约 : 发起
+诊所 "1" -- "n" 预约 : 发生于
+牙医 "1" -- "n" 预约 : 接诊
+牙医 "n" -- "m" 资质 : 持有
+牙医 "1" -- "n" 排班 : 承担
+诊所 "1" -- "n" 排班 : 安排于
+牙医 "n" -- "m" 角色 : 担任
+角色 "n" -- "m" 菜单 : 授权
+牙医 "1" -- "n" 季度业绩 : 按季度核算
+季度业绩 "1" -- "0..1" 激励发放 : 审批后发放
+预约 "1" -- "1" 就诊记录 : 对应
+就诊记录 "1" -- "n" 治疗明细 : 包含
+就诊记录 "1" -- "1" 结算单 : 开具
+结算单 "1" -- "n" 结算单行项目 : 逐行明细
+@enduml

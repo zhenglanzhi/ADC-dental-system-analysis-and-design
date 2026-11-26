@@ -1,0 +1,31 @@
+.page { padding-bottom: 40rpx; }
+.head {
+  background: linear-gradient(135deg, #1d5c8a, #2f7fb8);
+  padding: 60rpx 0 44rpx; text-align: center; color: #fff;
+}
+.avatar {
+  width: 120rpx; height: 120rpx; border-radius: 50%; margin: 0 auto 16rpx;
+  background: #fff; color: #1d5c8a; font-size: 52rpx; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.name { font-size: 38rpx; font-weight: 700; }
+.sub { font-size: 24rpx; opacity: .85; margin-top: 8rpx; }
+
+.card {
+  background: #fff; border-radius: 16rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,.05);
+  margin: 24rpx; padding: 30rpx;
+}
+.b-title { font-size: 30rpx; font-weight: 700; color: #303133; margin-bottom: 16rpx; }
+.kv { display: flex; padding: 10rpx 0; font-size: 27rpx; }
+.k { width: 190rpx; color: #909399; }
+.v { flex: 1; color: #303133; }
+
+.block.warn { border-left: 8rpx solid #f59e0b; }
+.allergy { font-size: 28rpx; color: #d4380d; padding: 8rpx 0; }
+.allergy-none { font-size: 27rpx; color: #909399; }
+
+.logout {
+  margin: 20rpx 24rpx; background: #fff; color: #d4380d;
+  border: 2rpx solid #d4380d; font-size: 30rpx; border-radius: 44rpx;
+}

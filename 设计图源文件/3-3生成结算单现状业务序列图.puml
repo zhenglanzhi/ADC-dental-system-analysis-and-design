@@ -1,0 +1,25 @@
+@startuml
+hide footbox
+title 生成结算单（结算开票）的现状业务序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam sequence {
+  LifeLineBorderColor #999999
+  ParticipantBackgroundColor #EAEAEA
+  ArrowColor #333333
+  ActorBorderColor #666666
+  NoteBackgroundColor #FFF8DC
+  FontSize 13
+}
+actor "患者" as P <<business actor>>
+actor "前台客服" as R <<business worker>>
+
+loop 【结算开票】
+  R -> R : 翻找牙医手写治疗记录()
+  loop 【逐行计算费用】
+    R -> R : 手工计算每项费用()\n（标准单位数量 × 标准单位单价）
+  end
+  R -> R : 手工汇总结算总价()
+  R -> R : 开具纸质结算单\n（逐行明细 + 总价）
+  R --> P : 出示纸质结算单并收款()
+end
+@enduml

@@ -1,0 +1,12 @@
+.row { display: flex; justify-content: space-between; }
+.v-id { font-weight: 700; color: #1d5c8a; }
+.v-date { color: #909399; font-size: 24rpx; }
+.v-doc { margin: 10rpx 0 4rpx; font-size: 28rpx; }
+.v-note { color: #606266; font-size: 26rpx; margin-bottom: 6rpx; }
+.v-bill {
+  display: flex; justify-content: space-between; margin-top: 14rpx;
+  border-top: 2rpx solid #f0f0f0; padding-top: 14rpx; font-size: 26rpx; color: #606266;
+}
+.v-amount { color: #d9534f; font-weight: 700; }
+.empty { text-align: center; padding-top: 180rpx; }
+.empty-emoji { font-size: 80rpx; margin-bottom: 20rpx; }

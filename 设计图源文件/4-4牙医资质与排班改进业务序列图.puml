@@ -1,0 +1,34 @@
+@startuml
+hide footbox
+title 牙医资质与排班的改进业务序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam sequence {
+  LifeLineBorderColor #999999
+  ParticipantBackgroundColor #EAEAEA
+  ArrowColor #333333
+  ActorBorderColor #666666
+  NoteBackgroundColor #FFF8DC
+  FontSize 13
+}
+actor "前台客服" as R <<business worker>>
+actor "牙医" as D <<business worker>>
+participant "牙科管理系统" as SYS
+actor "系统管理员" as A <<business worker>>
+
+loop 【资质维护】
+  R -> SYS : 登记牙医资质证书()
+  SYS -> SYS : 维护资质多对多关系()
+  SYS --> R : 登记成功()
+end
+R -> SYS : 查询资质匹配牙医()
+SYS -> SYS : 按所需技能筛选()
+SYS --> R : 候选牙医(跨诊所)()
+loop 【跨所排班】
+  R -> SYS : 安排排班(不专属单一诊所)()
+  SYS --> R : 排班确认()
+end
+D -> SYS : 查看本人排班()
+SYS --> D : 排班结果()
+SYS -> A : 后台信息查看()
+A -> SYS : 权限分配()
+@enduml

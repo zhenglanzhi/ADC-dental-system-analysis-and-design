@@ -1,0 +1,20 @@
+@startuml
+hide footbox
+title 牙医信息维护分析序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+actor 前台客服
+boundary "UI" as UI
+control "UC" as UC
+entity 牙医
+
+前台客服 -> UI : 请求新建/查询牙医档案()
+UI -> UC : 牙医信息维护()
+UC -> 牙医 : 输入个人信息(姓名/出生日期/家庭住址/电话/邮箱)
+UC -> 牙医 : 验证信息完整()
+UC -> 牙医 : 分配员工编号并保存()
+牙医 --> UC : 保存成功()
+UC --> UI : 返回保存成功()
+@enduml

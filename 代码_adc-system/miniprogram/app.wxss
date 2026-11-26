@@ -1,0 +1,10 @@
+page { background: #f5f7fa; font-size: 28rpx; color: #303133; }
+.card { background: #fff; border-radius: 16rpx; padding: 24rpx; margin: 20rpx 24rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,.05); }
+.btn-main { background: #1d5c8a; color: #fff; border-radius: 44rpx; font-size: 30rpx; }
+.btn-main[disabled] { background: #a0c3d8; color: #fff; }
+.tag { font-size: 22rpx; padding: 4rpx 14rpx; border-radius: 8rpx; }
+.tag-pending { background: #e8f3fd; color: #1d5c8a; }
+.tag-visited { background: #e6f7ec; color: #2e9e5b; }
+.tag-no_show { background: #fdeaea; color: #d9534f; }
+.tag-cancel  { background: #f0f0f0; color: #909399; }
+.muted { color: #909399; font-size: 24rpx; }

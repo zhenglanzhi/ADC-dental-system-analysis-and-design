@@ -1,0 +1,44 @@
+<!-- 首页：患者卡 + 功能宫格 + 诊所信息 -->
+<view class="page">
+  <!-- 患者卡 -->
+  <view class="patient-card card">
+    <view class="avatar">{{patient.avatarText || '患'}}</view>
+    <view class="pinfo">
+      <view class="pname">{{patient.name}} <text class="pcard">就诊卡号 {{patient.patient_id}}</text></view>
+      <view class="psub" wx:if="{{patient.birth_date}}">{{patient.birth_date}} · {{patient.phone}}</view>
+      <view class="psub warn" wx:if="{{patient.allergies.length}}">⚠ 过敏史：{{patient.allergyText}}</view>
+      <view class="psub" wx:else>无已知过敏史</view>
+    </view>
+  </view>
+
+  <!-- 功能宫格（对应文档用例） -->
+  <view class="grid">
+    <view class="grid-item" bindtap="goBook">
+      <view class="gicon g-blue">挂号</view>
+      <view class="gname">预约挂号</view>
+      <view class="gsub">自助选牙医与时段</view>
+    </view>
+    <view class="grid-item" bindtap="goAppts">
+      <view class="gicon g-orange">约</view>
+      <view class="gname">我的预约</view>
+      <view class="gsub">查看 / 取消预约</view>
+    </view>
+    <view class="grid-item" bindtap="goVisits">
+      <view class="gicon g-teal">历</view>
+      <view class="gname">就诊记录</view>
+      <view class="gsub">治疗明细与结算单</view>
+    </view>
+    <view class="grid-item" bindtap="goMe">
+      <view class="gicon g-purple">档</view>
+      <view class="gname">我的档案</view>
+      <view class="gsub">联系信息与过敏史</view>
+    </view>
+  </view>
+
+  <!-- 诊所信息 -->
+  <view class="section-title">诊所信息</view>
+  <view class="card clinic" wx:for="{{clinics}}" wx:key="clinic_id">
+    <view class="cname">ADC 牙科 · {{item.post_address}}</view>
+    <view class="cline">店长：{{item.manager_name}}　电话：{{item.phone}}</view>
+  </view>
+</view>

@@ -1,0 +1,34 @@
+@startuml
+title 成本费用录入分析序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor 财务
+boundary "成本费用录入界面" as UI
+control "成本费用录入控制" as UC
+entity 成本记录
+entity 操作日志
+
+财务 -> UI : 选择季度、诊所与成本类型
+note right : 医疗用品成本 / 运营费用（基本路径1）
+UI -> UC : 查询该期已录入记录
+UC -> 成本记录 : 读取该期成本列表
+UC -> UI : 显示已录入记录
+note right : 避免重复录入（基本路径2）
+财务 -> UI : 录入成本金额与归属牙医
+note right : 公共费用归属员工可留空（基本路径3）
+UI -> UC : 提交录入
+alt 金额合法且组合不重复（基本路径）
+    UC -> 成本记录 : 保存成本记录并留痕
+    UC -> 操作日志 : 记录录入操作
+    UC -> UI : 返回录入成功
+    UI -> 财务 : 展示录入结果
+else 同一组合已存在（扩展3a）
+    UC -> UI : 提示更新而非新增
+else 金额为空或非正数（扩展4a）
+    UC -> UI : 提示补全
+end
+note over 成本记录 : 成本记录不可物理删除，只能新增记录冲正（业务规则2）；录入完成后 UC9 方可归集该季度成本
+@enduml

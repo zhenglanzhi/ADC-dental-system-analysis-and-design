@@ -1,0 +1,37 @@
+@startuml
+hide footbox
+title 就诊与治疗记录的改进业务序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam sequence {
+  LifeLineBorderColor #999999
+  ParticipantBackgroundColor #EAEAEA
+  ArrowColor #333333
+  ActorBorderColor #666666
+  NoteBackgroundColor #FFF8DC
+  FontSize 13
+}
+actor "患者" as P <<business actor>>
+actor "前台客服" as R <<business worker>>
+actor "牙医" as D <<business worker>>
+participant "牙科管理系统" as SYS
+
+P -> R : 到店签到()
+R -> SYS : 登记到诊()
+alt 【到诊】
+  SYS -> SYS : 记录到诊状态()
+  SYS --> R : 签到成功()
+else 【缺席】
+  SYS -> SYS : 登记爽约()（计入取消率统计）
+  SYS --> R : 爽约登记完成()
+end
+R -> P : 引导就诊()
+D -> SYS : 调阅患者档案()
+SYS --> D : 显示过敏警示()
+P -> D : 陈述问题与特殊需求()
+D -> SYS : 记录就诊信息()
+loop 【登记治疗项目（含就诊中添加）】
+  D -> SYS : 登记治疗项目()（引用标准目录）
+  SYS -> SYS : 记录数量与单价()
+end
+SYS --> D : 就诊完成()
+@enduml

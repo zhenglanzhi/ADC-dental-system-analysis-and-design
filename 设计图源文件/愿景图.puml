@@ -1,0 +1,24 @@
+REM 旧版 PlantUML 源；当前愿景图由 愿景图-生成脚本.py 生成
+@startuml
+title 愿景
+skinparam defaultFontName "Microsoft YaHei"
+skinparam note {
+  BackgroundColor #FFF8DC
+  BorderColor #D9C96B
+  FontSize 15
+  FontName "Microsoft YaHei"
+}
+skinparam shadowing false
+
+note as V
+  <b>系统：</b>ADC 牙科连锁综合管理系统
+  <b>目标组织：</b>ADC（安德鲁牙科连锁）总部及下属 15 家牙科诊所
+  <b>老大：</b>Andrew Chen（CEO 兼首席牙医）
+  <b>目标：</b>统一追踪并降低各诊所的患者取消就诊率，防止业务失控
+  <b>度量指标：</b>季度平均患者取消就诊率
+                =（爽约数 + 取消数）÷ 预约总数 × 100%
+                （与 UC3 业务规则 2 口径一致）
+  <b>对比时间：</b>系统上线前 vs 上线后
+  <b>改进值：</b>整体取消率降低 30% 以上
+end note
+@enduml

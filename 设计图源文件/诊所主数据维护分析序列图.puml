@@ -1,0 +1,33 @@
+@startuml
+title 诊所主数据维护分析序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor CEO
+boundary "主数据维护界面" as UI
+control "诊所主数据维护控制" as UC
+entity 诊所
+
+CEO -> UI : 请求诊所主数据维护
+UI -> UC : 诊所主数据维护
+UC -> 诊所 : 读取诊所列表
+UC -> UI : 显示诊所列表
+opt 新增诊所
+    UC -> 诊所 : 录入诊所信息
+    note right : 邮政地址+主管姓名+电话+邮箱+办公面积（㎡）
+    UC -> 诊所 : 保存诊所
+end
+opt 修改诊所
+    UC -> 诊所 : 修改诊所信息
+    UC -> 诊所 : 保存诊所
+end
+opt 停用诊所
+    UC -> 诊所 : 停用诊所
+    note right : 已产生就诊记录的诊所不可删除，只可停用（业务规则2）
+end
+note right : 扩展4a：必填项缺失或格式错误时，系统提示补正
+UC -> UI : 显示更新后的诊所列表
+UI -> CEO : 展示诊所列表
+@enduml

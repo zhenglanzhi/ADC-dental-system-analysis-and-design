@@ -1,0 +1,34 @@
+@startuml
+hide footbox
+title 季度业绩与激励的改进业务序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam sequence {
+  LifeLineBorderColor #999999
+  ParticipantBackgroundColor #EAEAEA
+  ArrowColor #333333
+  ActorBorderColor #666666
+  NoteBackgroundColor #FFF8DC
+  FontSize 13
+}
+actor "CEO" as C <<business actor>>
+actor "财务" as F <<business worker>>
+participant "牙科管理系统" as SYS
+actor "系统管理员" as A <<business worker>>
+
+C -> SYS : 查看业绩报表()
+SYS -> SYS : 汇总收入(仅visited=true)()
+SYS -> SYS : 归集医疗用品成本与运营费用()
+SYS -> SYS : 计算净利润(收入-成本-运营费)()
+SYS -> SYS : 计提激励基金(净利润×10%)()
+SYS --> C : 输出季度业绩报表()
+alt 【审批通过】
+  C -> SYS : 批准激励分配()
+  F -> SYS : 登记激励发放()
+  SYS --> F : 发放完成()
+else 【审批不通过】
+  C -> SYS : 退回业绩数据()
+  C -> SYS : 重新调整报表()
+end
+SYS -> A : 后台信息查看()
+A -> SYS : 权限分配()
+@enduml

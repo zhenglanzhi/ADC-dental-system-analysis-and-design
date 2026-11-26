@@ -1,0 +1,38 @@
+@startuml
+title 患者建档分析序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor 前台客服
+boundary "建档界面" as UI
+control "患者建档控制" as UC
+entity 患者
+entity 过敏症
+
+前台客服 -> UI : 请求新建患者档案
+UI -> UC : 患者建档
+UC -> 患者 : 登记个人信息
+loop 逐条登记
+    UC -> 过敏症 : 登记过敏症
+end
+note right : 过敏症须逐条记录，不得合并（业务规则1）
+UC -> 患者 : 验证信息完整
+note right : 邮箱为可选项（业务规则2）
+alt 信息完整（基本路径）
+    alt 无重复
+        UC -> 患者 : 分配患者账号并保存档案
+        UC -> UI : 显示建档成功
+        UI -> 前台客服 : 告知建档结果
+    else 同姓名+电话已有档案
+        note right : 扩展7a
+        UC -> UI : 提示核实后合并或取消
+        UI -> 前台客服 : 转前台核实处理
+    end
+else 必填信息缺失
+    note right : 扩展6a：返回第3步重新输入
+    UC -> UI : 提示补全必填信息
+    UI -> 前台客服 : 提示补全
+end
+@enduml

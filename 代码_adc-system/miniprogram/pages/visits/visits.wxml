@@ -1,0 +1,18 @@
+<view wx:if="{{!list.length && loaded}}" class="empty">
+  <view class="empty-emoji">📋</view>
+  <view class="muted">暂无就诊记录</view>
+</view>
+
+<view wx:for="{{list}}" wx:key="visit_id" class="card">
+  <view class="row">
+    <view class="v-id">{{item.visit_id}}</view>
+    <view class="v-date">{{item.visit_date}}</view>
+  </view>
+  <view class="v-doc">{{item.doctor_name}} 医生</view>
+  <view class="v-note" wx:if="{{item.problem_note}}">主诉：{{item.problem_note}}</view>
+  <view class="v-bill">
+    <text wx:if="{{item.invoice_id}}">结算单 {{item.invoice_id}}</text>
+    <text wx:else class="muted">未开票</text>
+    <text class="v-amount">¥ {{item.total_amount || '0.00'}}</text>
+  </view>
+</view>

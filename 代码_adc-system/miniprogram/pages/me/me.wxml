@@ -1,0 +1,25 @@
+<!-- 我的：患者档案（UC2 患者视角） -->
+<view class="page">
+  <view class="head">
+    <view class="avatar">{{patient.avatarText || '患'}}</view>
+    <view class="name">{{patient.name}}</view>
+    <view class="sub">就诊卡号 {{patient.patient_id}}</view>
+  </view>
+
+  <view class="card block">
+    <view class="b-title">基本信息</view>
+    <view class="kv"><text class="k">出生日期</text><text class="v">{{patient.birth_date || '—'}}</text></view>
+    <view class="kv"><text class="k">手机号</text><text class="v">{{patient.phone || '—'}}</text></view>
+    <view class="kv"><text class="k">账单地址</text><text class="v">{{patient.bill_address || '—'}}</text></view>
+    <view class="kv"><text class="k">邮箱</text><text class="v">{{patient.email || '未填写'}}</text></view>
+    <view class="kv"><text class="k">紧急联系人</text><text class="v">{{patient.emergency_contact || '—'}}</text></view>
+  </view>
+
+  <view class="card block {{patient.allergies.length ? 'warn' : ''}}">
+    <view class="b-title">过敏史 {{patient.allergies.length ? '（就诊前请告知医生）' : ''}}</view>
+    <view class="allergy" wx:for="{{patient.allergies}}" wx:key="index">⚠ {{item.allergy_name}}</view>
+    <view class="allergy-none" wx:if="{{!patient.allergies.length}}">无已知过敏史</view>
+  </view>
+
+  <button class="logout" bindtap="logout">退出登录</button>
+</view>

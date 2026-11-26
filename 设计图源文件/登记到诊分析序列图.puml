@@ -1,0 +1,26 @@
+@startuml
+title 登记到诊分析序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor 前台客服
+boundary "到诊登记界面" as UI
+control "登记到诊控制" as UC
+entity 预约
+
+前台客服 -> UI : 请求登记到诊
+UI -> UC : 登记到诊
+UC -> 预约 : 按预约号/患者检索当日预约
+alt 到诊
+    UC -> 预约 : 更新 visited 为 true
+    note right of 预约 : visited 只能由系统按到诊登记更新（业务规则1）
+    UC -> UI : 显示签到成功
+    UI -> 前台客服 : 引导就诊
+else 缺席
+    UC -> 预约 : 置 no_show=1 并记录爽约原因
+    UC -> UI : 显示爽约登记完成
+    note right : 缺席保持 visited=false，计入取消率统计（扩展3a）\n患者提前取消由处理预约登记 cancel_flag，不计入爽约
+end
+@enduml

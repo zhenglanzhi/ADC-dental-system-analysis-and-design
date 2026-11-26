@@ -1,0 +1,32 @@
+@startuml
+hide footbox
+title 就诊与治疗记录的现状业务序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam sequence {
+  LifeLineBorderColor #999999
+  ParticipantBackgroundColor #EAEAEA
+  ArrowColor #333333
+  ActorBorderColor #666666
+  NoteBackgroundColor #FFF8DC
+  FontSize 13
+}
+actor "患者" as P <<business actor>>
+actor "前台客服" as R <<business worker>>
+actor "牙医" as D <<business worker>>
+
+P -> R : 到店签到()
+R -> R : 手工登记到诊()
+R -> R : 口头通知接诊()
+R -> D : 调阅纸质患者档案()
+D --> R : 递送档案（含过敏史页）()
+P -> D : 陈述问题与特殊需求()
+D -> D : 手写记录问题与特殊需求()
+loop 【登记治疗项目】
+  D -> D : 手写登记治疗项目及\n标准单位数量、标准单位单价()
+end
+alt 【就诊完成】
+  D --> R : 递交手写治疗记录()
+else 【患者缺席/取消】
+  R -> R : 口头登记缺席/取消()
+end
+@enduml

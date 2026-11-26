@@ -1,0 +1,40 @@
+@startuml
+title 治疗项目目录维护分析序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor 系统管理员
+boundary "治疗项目目录界面" as UI
+control "治疗项目目录维护控制" as UC
+entity 治疗项目目录
+entity 操作日志
+
+系统管理员 -> UI : 请求进入治疗项目目录
+UI -> UC : 目录维护请求
+UC -> 治疗项目目录 : 读取现有目录
+note right : 显示编码、名称、标准价、分类、状态（基本路径2）
+UC -> UI : 显示目录列表
+opt 新增项目
+    系统管理员 -> UI : 录入编码、名称、标准单价与分类
+    UI -> UC : 提交新增
+    alt 编码唯一且价格合法（基本路径）
+        UC -> 治疗项目目录 : 保存项目并标记版本号
+        UC -> 操作日志 : 记录变更（操作人+时间）
+        note right : 变更留痕（基本路径5）
+    else 编码已存在（扩展3a）
+        UC -> UI : 提示重复，不保存
+    else 标准价为空或非正数（扩展4a）
+        UC -> UI : 提示补全
+    end
+end
+opt 修改项目
+    系统管理员 -> UI : 选择项目并修改
+    UI -> UC : 提交修改
+    UC -> 治疗项目目录 : 更新项目并留痕
+    note right : 已被治疗明细引用的项目仅可调整价格与状态，不允许删除（扩展5a）
+end
+UC -> UI : 返回维护成功并刷新目录
+UI -> 系统管理员 : 展示更新后的目录
+@enduml

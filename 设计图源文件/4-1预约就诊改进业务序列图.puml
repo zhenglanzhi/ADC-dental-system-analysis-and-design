@@ -1,0 +1,37 @@
+@startuml
+hide footbox
+title 预约就诊的改进业务序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam sequence {
+  LifeLineBorderColor #999999
+  ParticipantBackgroundColor #EAEAEA
+  ArrowColor #333333
+  ActorBorderColor #666666
+  NoteBackgroundColor #FFF8DC
+  FontSize 13
+}
+actor "患者" as P <<business actor>>
+actor "前台客服" as R <<business worker>>
+participant "牙科管理系统" as SYS
+actor "系统管理员" as A <<business worker>>
+
+loop 【预约就诊】
+  P -> R : 预约就诊()
+  R -> SYS : 处理预约()
+  SYS -> SYS : 检索患者档案()
+  opt 【首次就诊建档】
+    SYS -> SYS : 登记患者账号()（过敏症逐条记录）
+    SYS --> R : 账号创建成功()
+  end
+  P -> R : 说明拟接受治疗()
+  R -> SYS : 查询可接诊牙医()
+  SYS -> SYS : 匹配资质与诊所可用性()
+  SYS --> R : 候选牙医列表()
+  R -> SYS : 创建预约（牙医/诊所/时间）()
+  SYS -> SYS : 登记预约（未到诊状态）()
+  SYS --> R : 预约确认()
+  R --> P : 告知预约结果()
+end
+SYS -> A : 后台信息查看()
+SYS -> A : 权限分配()
+@enduml

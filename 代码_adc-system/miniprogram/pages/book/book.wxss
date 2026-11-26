@@ -1,0 +1,60 @@
+.page { padding: 24rpx; }
+
+/* 挂号方式切换（按医生 / 按日期） */
+.modebar {
+  display: flex; background: #fff; border-radius: 14rpx; overflow: hidden;
+  border: 2rpx solid #e4e7ed; margin-bottom: 28rpx;
+}
+.mode {
+  flex: 1; text-align: center; padding: 20rpx 0;
+  font-size: 30rpx; color: #606266; background: #f5f7fa;
+}
+.mode.on { background: #1d5c8a; color: #fff; font-weight: 700; }
+
+/* 按日期挂号：牙医卡片内的时段区 */
+.ghead { display: flex; align-items: center; gap: 20rpx; }
+.gslots { margin-top: 18rpx; }
+
+.card {
+  background: #fff; border-radius: 16rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,.05);
+}
+.step { margin-bottom: 28rpx; }
+.step.dim { opacity: .45; }
+.step-title { font-size: 30rpx; font-weight: 700; color: #303133; margin-bottom: 16rpx; }
+.no {
+  display: inline-flex; width: 40rpx; height: 40rpx; border-radius: 50%;
+  background: #1d5c8a; color: #fff; font-size: 26rpx;
+  align-items: center; justify-content: center; margin-right: 12rpx;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 14rpx; }
+.chip {
+  padding: 14rpx 24rpx; background: #fff; border-radius: 12rpx;
+  font-size: 26rpx; color: #303133; border: 2rpx solid #e4e7ed;
+  box-shadow: 0 2rpx 6rpx rgba(0,0,0,.04);
+}
+.chip.on { background: #1d5c8a; color: #fff; border-color: #1d5c8a; }
+.chip.off { color: #c0c4cc; background: #f5f7fa; }
+
+.dentists { display: flex; flex-direction: column; gap: 16rpx; }
+.dentist { display: flex; align-items: center; gap: 20rpx; padding: 22rpx 26rpx; border: 3rpx solid transparent; }
+.dentist.on { border-color: #1d5c8a; }
+.dava {
+  width: 76rpx; height: 76rpx; border-radius: 50%; flex-shrink: 0;
+  background: #e8f1f8; color: #1d5c8a; font-size: 34rpx; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.dinfo { flex: 1; }
+.dname { font-size: 30rpx; font-weight: 700; color: #303133; }
+.dtitle { font-size: 22rpx; color: #1d5c8a; background: #e8f1f8; padding: 2rpx 12rpx; border-radius: 8rpx; margin-left: 10rpx; }
+.dqual { font-size: 22rpx; color: #909399; margin-top: 6rpx; }
+
+.empty { font-size: 26rpx; color: #909399; padding: 20rpx 0; }
+
+.submit {
+  margin-top: 12rpx; background: #1d5c8a; color: #fff;
+  border-radius: 44rpx; font-size: 32rpx;
+}
+.submit.disable { background: #a8c4d8; }
+.note { font-size: 22rpx; color: #909399; margin: 16rpx 8rpx 30rpx; line-height: 1.6; }

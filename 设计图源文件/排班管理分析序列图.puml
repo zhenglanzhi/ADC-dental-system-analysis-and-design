@@ -1,0 +1,41 @@
+@startuml
+title 排班管理分析序列图
+' 说明：本图含两个执行者，因为 UC7 基本路径第 6 步包含
+' "牙医请求查看本人排班"，与规约保持一致
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor 前台客服
+actor 牙医 as Dr
+boundary "排班界面" as UI
+control "排班管理控制" as UC
+entity 排班
+entity 牙医 as Dentist
+entity 诊所
+
+前台客服 -> UI : 请求排班管理
+UI -> UC : 排班管理
+UC -> Dentist : 查询资质匹配牙医
+UC -> 诊所 : 查询各诊所可用时段
+loop 跨诊所排班
+    UC -> 排班 : 安排排班
+    note right : 牙医+诊所+日期+时段
+    UC -> 排班 : 校验时间冲突
+    alt 无冲突（基本路径）
+        UC -> 排班 : 保存排班
+    else 与已有排班冲突
+        note right : 扩展4a：返回第3步
+        UC -> UI : 提示冲突详情
+        UI -> 前台客服 : 提示重新选择
+    end
+end
+UC -> UI : 反馈排班已保存
+UI -> 前台客服 : 排班确认
+Dr -> UI : 查看本人排班
+UI -> UC : 查询本人排班
+UC -> 排班 : 按牙医检索排班
+UC -> UI : 显示排班结果
+UI -> Dr : 展示本人排班
+@enduml

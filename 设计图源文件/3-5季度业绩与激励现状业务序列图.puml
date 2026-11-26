@@ -1,0 +1,29 @@
+@startuml
+hide footbox
+title 季度业绩与激励的现状业务序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam sequence {
+  LifeLineBorderColor #999999
+  ParticipantBackgroundColor #EAEAEA
+  ArrowColor #333333
+  ActorBorderColor #666666
+  NoteBackgroundColor #FFF8DC
+  FontSize 13
+}
+actor "CEO" as C <<business actor>>
+actor "财务" as F <<总部管理员>>
+actor "前台客服" as R <<business worker>>
+
+loop 【季度业绩核算与激励】
+  R -> F : 定期人工上报纸质经营数据()
+  F -> F : 手工汇总每位牙医收入()
+  F -> F : 手工归集医疗用品成本与运营费用()
+  F -> F : 手工计算净利润\n（收入 − 成本 − 运营费）()
+  F -> F : 手工计算激励基金\n（净利润 × 10%）()
+  F -> F : 手工编制业绩报表()
+  F --> C : 提交业绩报表审查()
+  C -> F : 审批激励分配方案()
+  F -> F : 手工登记激励发放()
+  F --> C : 发放完成()
+end
+@enduml

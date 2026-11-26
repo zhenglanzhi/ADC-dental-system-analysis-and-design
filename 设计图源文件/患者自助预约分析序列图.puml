@@ -1,0 +1,49 @@
+@startuml
+title 患者自助预约分析序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor 患者
+boundary "小程序预约界面" as UI
+control "患者自助预约控制" as UC
+entity 患者档案
+entity 排班
+entity 牙医
+entity 诊所
+entity 预约
+
+患者 -> UI : 输入手机号与出生日期登录
+UI -> UC : 校验登录凭证
+UC -> 患者档案 : 按手机号+出生日期匹配档案
+note right : 凭证须与建档信息一致（业务规则2）
+alt 匹配成功（基本路径）
+    UC -> UI : 返回档案摘要（含过敏史警示）
+    note right : 过敏史逐条展示（引用 UC2 数据）
+    患者 -> UI : 选择诊所与拟就诊项目
+    UI -> UC : 提交诊所与治疗项目
+    UC -> 诊所 : 校验诊所可用性
+    UC -> 排班 : 读取该日排班数据
+    note right : 仅已排班且该诊所的时段可约（业务规则4，引用 UC8）
+    alt 按医生挂号
+        患者 -> UI : 选择牙医 → 日期 → 时段
+        UI -> UC : 查询该牙医当日时段
+        UC -> UI : 返回可约/已约时段
+    else 按日期挂号
+        患者 -> UI : 选择就诊日期
+        UI -> UC : 查询当日全部牙医排班
+        UC -> 排班 : 汇总当日各牙医时段
+        UC -> UI : 返回当日可约牙医及时段
+        患者 -> UI : 点选某牙医的时段
+    end
+    UI -> UC : 提交预约请求
+    UC -> 预约 : 校验时段未被占用后创建预约
+    note right of 预约 : visited 初始化为 false\n同一牙医同一时段不可重复预约
+    UC -> UI : 返回预约成功与预约号
+    UI -> 患者 : 显示预约结果，可查看/取消
+else 凭证不匹配
+    UC -> UI : 提示登录失败
+    UI -> 患者 : 引导到店由前台建档（扩展1a，引用 UC2）
+end
+@enduml

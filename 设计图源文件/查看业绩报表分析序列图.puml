@@ -1,0 +1,32 @@
+@startuml
+title 查看业绩报表分析序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor CEO
+boundary "报表界面" as UI
+control "查看业绩报表控制" as UC
+entity 季度业绩
+entity 就诊记录
+
+CEO -> UI : 请求查看季度业绩报表
+UI -> UC : 查看业绩报表
+UC -> 就诊记录 : 汇总各牙医收入
+note right : 仅统计 visited=true 的就诊（业务规则1）
+alt 有到诊数据（基本路径）
+    UC -> 季度业绩 : 归集医疗用品成本与运营费用
+    UC -> 季度业绩 : 计算净利润
+    note right of 季度业绩 : 净利润=收入−医疗用品成本−运营费用
+    UC -> 季度业绩 : 计提激励基金
+    note right : 激励基金=净利润×10%
+    UC -> 季度业绩 : 保存季度业绩
+    UC -> UI : 显示季度业绩报表
+    UI -> CEO : 展示报表（供管理层与合伙人审查）
+else 该季度无到诊数据
+    note right : 扩展2a
+    UC -> UI : 提示无数据，不生成报表
+    UI -> CEO : 显示提示
+end
+@enduml

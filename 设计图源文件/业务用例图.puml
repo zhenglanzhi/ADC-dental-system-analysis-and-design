@@ -1,0 +1,45 @@
+@startuml
+title 安德鲁牙科连锁店 — 业务用例图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #F2F2F2
+  BorderColor #999999
+  FontSize 14
+}
+skinparam ActorFontSize 13
+left to right direction
+
+rectangle "安德鲁牙科连锁店\n（业务边界）" {
+  usecase "预约就诊" as UC1
+  usecase "就诊治疗" as UC2
+  usecase "结算开票" as UC3
+  usecase "牙医资质与排班管理" as UC4
+  usecase "季度业绩核算与激励分配" as UC5
+  usecase "诊所主数据维护" as UC6
+}
+
+actor "患者\n«business actor»" as Patient
+actor "CEO\n«business actor»" as CEO
+actor "前台客服\n«business worker»" as Reception
+actor "牙医\n«business worker»" as Dentist
+actor "财务/总部管理员\n«business worker»" as Finance
+
+Patient --> UC1
+Patient --> UC2
+Patient --> UC3
+Reception --> UC1
+Reception --> UC4
+Dentist --> UC2
+Dentist --> UC4
+Finance --> UC3
+Finance --> UC5
+CEO --> UC5
+CEO --> UC6
+
+note right of UC1
+  含跨诊所复诊场景：
+  患者可在多个诊所、
+  由不同牙医接诊
+end note
+@enduml

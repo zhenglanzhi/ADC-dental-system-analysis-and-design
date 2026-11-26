@@ -1,0 +1,29 @@
+@startuml
+hide footbox
+title 牙医资质与排班的现状业务序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam sequence {
+  LifeLineBorderColor #999999
+  ParticipantBackgroundColor #EAEAEA
+  ArrowColor #333333
+  ActorBorderColor #666666
+  NoteBackgroundColor #FFF8DC
+  FontSize 13
+}
+actor "前台客服" as R <<business worker>>
+actor "牙医" as D <<business worker>>
+
+loop 【资质维护】
+  R -> R : 收存牙医纸质资质证书()
+  R -> R : 手工归档资质档案()
+end
+R -> R : 翻查纸质资质证书()
+R -> D : 口头沟通，安排排班()
+loop 【跨所排班】
+  R -> R : 人工协调跨诊所轮岗()
+  R -> R : 手工登记排班本()
+  R --> D : 口头告知排班结果()
+end
+D -> R : 电话查询本人排班()
+R --> D : 口头答复排班结果()
+@enduml

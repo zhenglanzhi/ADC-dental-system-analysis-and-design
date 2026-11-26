@@ -1,0 +1,30 @@
+@startuml
+title 资质管理分析序列图
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor 前台客服
+boundary "资质管理界面" as UI
+control "资质管理控制" as UC
+entity 牙医
+entity 资质
+
+前台客服 -> UI : 请求登记资质证书
+UI -> UC : 资质管理
+loop 资质维护
+    UC -> 资质 : 登记资质名称与发证信息
+    note right : 牙髓病学/口腔病理学/口腔放射学/儿科等
+    UC -> 牙医 : 保存牙医-资质关联
+end
+alt 该牙医已持有此资质
+    UC -> UI : 提示重复，不重复登记
+    note right : 扩展3a
+end
+前台客服 -> UI : 请求按资质查询牙医
+UI -> UC : 按资质查询牙医
+UC -> 牙医 : 检索具备该资质的牙医
+UC -> UI : 显示候选牙医（含跨诊所）
+UI -> 前台客服 : 展示候选牙医
+@enduml
