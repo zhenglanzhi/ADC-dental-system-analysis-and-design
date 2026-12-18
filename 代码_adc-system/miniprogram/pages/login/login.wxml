@@ -3,6 +3,7 @@
   <view class="hero">
     <view class="hero-deco d1"></view>
     <view class="hero-deco d2"></view>
+    <view class="hero-deco d3"></view>
     <view class="logo-mark">ADC</view>
     <view class="logo-title">ADC 牙科连锁</view>
     <view class="logo-sub">患者自助预约</view>

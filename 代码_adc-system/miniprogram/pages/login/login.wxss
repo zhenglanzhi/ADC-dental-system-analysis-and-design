@@ -7,9 +7,27 @@
   background: linear-gradient(150deg, #10283c 0%, #1d4e6b 60%, #2a7a9e 100%);
   text-align: center;
 }
-.hero-deco { position: absolute; border-radius: 50%; }
-.d1 { width: 340rpx; height: 340rpx; right: -110rpx; top: -110rpx; background: rgba(255,255,255,.06); }
-.d2 { width: 200rpx; height: 200rpx; left: -60rpx; bottom: 30rpx; background: rgba(111,199,232,.14); }
+.hero-deco { position: absolute; border-radius: 50%; will-change: transform; }
+.d1 { width: 340rpx; height: 340rpx; right: -110rpx; top: -110rpx; background: rgba(255,255,255,.06); animation: drift-a 14s ease-in-out infinite; }
+.d2 { width: 200rpx; height: 200rpx; left: -60rpx; bottom: 30rpx; background: rgba(111,199,232,.14); animation: drift-b 11s ease-in-out infinite; }
+.d3 { width: 120rpx; height: 120rpx; left: 40rpx; top: 24rpx; background: rgba(255,255,255,.07); animation: drift-c 9s ease-in-out infinite; }
+@keyframes drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-60rpx, 35rpx) scale(1.04); }
+  50% { transform: translate(-110rpx, 90rpx) scale(1.08); }
+  75% { transform: translate(-45rpx, 60rpx) scale(1.05); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  30% { transform: translate(70rpx, -40rpx) scale(1.06); }
+  60% { transform: translate(130rpx, 30rpx) scale(1.03); }
+}
+@keyframes drift-c {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(45rpx, 30rpx); }
+  50% { transform: translate(90rpx, -25rpx); }
+  75% { transform: translate(30rpx, -55rpx); }
+}
 .logo-mark {
   position: relative; z-index: 1;
   width: 130rpx; height: 130rpx; margin: 0 auto 24rpx; line-height: 130rpx;
